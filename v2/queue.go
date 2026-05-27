@@ -18,85 +18,44 @@ type Queue[V any] struct {
 }
 
 // New constructs and returns a new Queue.
-func New[V any]() *Queue[V] {
-	return &Queue[V]{
-		buf: make([]*V, minQueueLen),
-	}
-}
+func New[V any]() *Queue[V] { _ = "STUB: not implemented"; return nil }
 
 // Length returns the number of elements currently stored in the queue.
 func (q *Queue[V]) Length() int {
-	return q.count
+	_ = "STUB: not implemented"
+
+	// resizes the queue to fit exactly twice its current contents
+	// this can result in shrinking if the queue is less than half-full
+	return 0
 }
 
-// resizes the queue to fit exactly twice its current contents
-// this can result in shrinking if the queue is less than half-full
-func (q *Queue[V]) resize() {
-	newBuf := make([]*V, q.count<<1)
-
-	if q.tail > q.head {
-		copy(newBuf, q.buf[q.head:q.tail])
-	} else {
-		n := copy(newBuf, q.buf[q.head:])
-		copy(newBuf[n:], q.buf[:q.tail])
-	}
-
-	q.head = 0
-	q.tail = q.count
-	q.buf = newBuf
-}
+func (q *Queue[V]) resize() { _ = "STUB: not implemented"; return }
 
 // Add puts an element on the end of the queue.
-func (q *Queue[V]) Add(elem V) {
-	if q.count == len(q.buf) {
-		q.resize()
-	}
+func (q *Queue[V]) Add(elem V) { _ = "STUB: not implemented"; return }
 
-	q.buf[q.tail] = &elem
-	// bitwise modulus
-	q.tail = (q.tail + 1) & (len(q.buf) - 1)
-	q.count++
-}
+// bitwise modulus
 
 // Peek returns the element at the head of the queue. This call panics
 // if the queue is empty.
-func (q *Queue[V]) Peek() V {
-	if q.count <= 0 {
-		panic("queue: Peek() called on empty queue")
-	}
-	return *(q.buf[q.head])
-}
+func (q *Queue[V]) Peek() V { _ = "STUB: not implemented"; return *new(V) }
 
 // Get returns the element at index i in the queue. If the index is
 // invalid, the call will panic. This method accepts both positive and
 // negative index values. Index 0 refers to the first element, and
 // index -1 refers to the last.
 func (q *Queue[V]) Get(i int) V {
+	_ = "STUB: not implemented"
 	// If indexing backwards, convert to positive index.
-	if i < 0 {
-		i += q.count
-	}
-	if i < 0 || i >= q.count {
-		panic("queue: Get() called with index out of range")
-	}
-	// bitwise modulus
-	return *(q.buf[(q.head+i)&(len(q.buf)-1)])
+	return *new(V)
 }
+
+// bitwise modulus
 
 // Remove removes and returns the element from the front of the queue. If the
 // queue is empty, the call will panic.
-func (q *Queue[V]) Remove() V {
-	if q.count <= 0 {
-		panic("queue: Remove() called on empty queue")
-	}
-	ret := q.buf[q.head]
-	q.buf[q.head] = nil
-	// bitwise modulus
-	q.head = (q.head + 1) & (len(q.buf) - 1)
-	q.count--
-	// Resize down if buffer 1/4 full.
-	if len(q.buf) > minQueueLen && (q.count<<2) == len(q.buf) {
-		q.resize()
-	}
-	return *ret
-}
+func (q *Queue[V]) Remove() V { _ = "STUB: not implemented"; return *new(V) }
+
+// bitwise modulus
+
+// Resize down if buffer 1/4 full.
